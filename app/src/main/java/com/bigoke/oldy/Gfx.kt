@@ -20,7 +20,7 @@ class Selector(val key: String, val rect: RectF, val cx: Float, val cy: Float, v
                val labelPos: List<Pair<Float, Float>>, val frameAngles: List<Int>)
 class Toggle(val key: String, val rect: RectF, val hit: RectF)
 
-class Layout(o: JSONObject) {
+class Layout(private val o: JSONObject) {
     private fun r(a: JSONArray) = RectF(a.getDouble(0).toFloat(), a.getDouble(1).toFloat(), a.getDouble(2).toFloat(), a.getDouble(3).toFloat())
     private fun f(k: String) = o.getDouble(k).toFloat()
     val radio = r(o.getJSONArray("radio"))

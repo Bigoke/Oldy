@@ -141,7 +141,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
     }
     LaunchedEffect(Unit) {
         e.region // touch
-        L.selectors.forEach { (k, a) ->
+        selAngle.forEach { (k, a) ->
             val idx = if (k == "region") e.regionIdx else e.sceneIdx
             a.snapTo(L.selPositions[idx])
         }
@@ -457,7 +457,7 @@ private fun DrawScope.drawFront(gfx: Gfx, t: Xf, paint: Paint, add: Paint, ink: 
         nc.restore()
         // glass reflection passes over the needle
         nc.save()
-        nc.clipRect(RectF(nr.left - 2, win.top, nr.right + 2, win.bottom))
+        nc.clipRect(RectF(nr.left - 2f, win.top, nr.right + 2f, win.bottom))
         nc.drawBitmap(gfx.sheen, null, win, add)
         nc.restore()
     }
