@@ -97,7 +97,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
     val L = gfx.layout
     val scope = rememberCoroutineScope()
 
-    var size by remember { mutableStateOf(IntSize(1, 1)) }
+    var screen by remember { mutableStateOf(IntSize(1, 1)) }
     var loaded by remember { mutableStateOf(false) }
     var backLoaded by remember { mutableStateOf(false) }
     var sceneBmp by remember { mutableStateOf<Bitmap?>(null) }
@@ -148,7 +148,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
     }
 
     fun xf(): Xf {
-        val w = size.width.toFloat(); val h = size.height.toFloat()
+        val w = screen.width.toFloat(); val h = screen.height.toFloat()
         val cover = max(w / CW, h / CH)
         val fit = min(w * 0.975f / L.radio.width(), h * 0.99f / L.radio.height())
         val s = min(cover, fit)
@@ -180,7 +180,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .onSizeChanged { size = it }
+            .onSizeChanged { screen = it }
             .pointerInput(loaded, backLoaded) {
                 if (!loaded) return@pointerInput
                 awaitEachGesture {
@@ -359,7 +359,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
         // ------------------------------------------------ backdrop
         Canvas(Modifier.fillMaxSize()) {
             val b = sceneBmp ?: return@Canvas
-            val w = size.width; val h = size.height
+            val w = this.size.width; val h = this.size.height
             val t = xf()
             val cover = max(w / CW, h / CH)
             if (b.width.toFloat() / b.height > CW / CH * 1.02f || b.width.toFloat() / b.height < CW / CH * 0.98f || t.s < cover - 0.001f) {
@@ -392,8 +392,8 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
                         scaleY = scaleX
                         alpha = appear.value
                         transformOrigin = TransformOrigin(
-                            t.x(L.radio.centerX()) / max(1f, size.width.toFloat()),
-                            t.y(L.radio.centerY()) / max(1f, size.height.toFloat())
+                            t.x(L.radio.centerX()) / max(1f, screen.width.toFloat()),
+                            t.y(L.radio.centerY()) / max(1f, screen.height.toFloat())
                         )
                     }
             ) {
