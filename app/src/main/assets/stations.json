@@ -1,0 +1,1469 @@
+{
+ "regions": [
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "dial": [
+    {
+     "f": 87.6,
+     "s": "eldos"
+    },
+    {
+     "f": 88.1,
+     "s": "vow"
+    },
+    {
+     "f": 88.4,
+     "s": "lesedi"
+    },
+    {
+     "f": 89.1,
+     "s": "alex"
+    },
+    {
+     "f": 89.6,
+     "s": "motsweding"
+    },
+    {
+     "f": 90.1,
+     "s": "thobela"
+    },
+    {
+     "f": 90.5,
+     "s": "cosmo"
+    },
+    {
+     "f": 91.5,
+     "s": "ukhozi"
+    },
+    {
+     "f": 91.9,
+     "s": "starfm"
+    },
+    {
+     "f": 92.7,
+     "s": "702"
+    },
+    {
+     "f": 93.2,
+     "s": "umhlobo"
+    },
+    {
+     "f": 93.8,
+     "s": "mixfm"
+    },
+    {
+     "f": 94.2,
+     "s": "jacaranda"
+    },
+    {
+     "f": 94.7,
+     "s": "947"
+    },
+    {
+     "f": 95.4,
+     "s": "ujfm"
+    },
+    {
+     "f": 95.9,
+     "s": "kaya"
+    },
+    {
+     "f": 96.4,
+     "s": "metro"
+    },
+    {
+     "f": 97.2,
+     "s": "kofifi"
+    },
+    {
+     "f": 98.0,
+     "s": "5fm"
+    },
+    {
+     "f": 98.7,
+     "s": "power"
+    },
+    {
+     "f": 99.2,
+     "s": "yfm"
+    },
+    {
+     "f": 99.7,
+     "s": "r2000"
+    },
+    {
+     "f": 101.5,
+     "s": "rsg"
+    },
+    {
+     "f": 101.9,
+     "s": "chai"
+    },
+    {
+     "f": 102.7,
+     "s": "hot1027"
+    },
+    {
+     "f": 103.2,
+     "s": "munghana"
+    },
+    {
+     "f": 103.6,
+     "s": "ekfm"
+    },
+    {
+     "f": 105.1,
+     "s": "safm"
+    },
+    {
+     "f": 105.8,
+     "s": "jozi"
+    },
+    {
+     "f": 106.3,
+     "s": "ikwekwezi"
+    },
+    {
+     "f": 106.8,
+     "s": "lotus"
+    },
+    {
+     "f": 107.4,
+     "s": "midcities"
+    },
+    {
+     "f": 107.8,
+     "s": "phalaphala"
+    }
+   ]
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "dial": [
+    {
+     "f": 87.9,
+     "s": "thobela"
+    },
+    {
+     "f": 88.4,
+     "s": "lesedi"
+    },
+    {
+     "f": 89.3,
+     "s": "ligwa"
+    },
+    {
+     "f": 89.9,
+     "s": "5fm"
+    },
+    {
+     "f": 90.5,
+     "s": "groot"
+    },
+    {
+     "f": 91.0,
+     "s": "motsweding"
+    },
+    {
+     "f": 91.5,
+     "s": "ukhozi"
+    },
+    {
+     "f": 92.4,
+     "s": "metro"
+    },
+    {
+     "f": 93.0,
+     "s": "sosha"
+    },
+    {
+     "f": 93.6,
+     "s": "tshwane"
+    },
+    {
+     "f": 94.2,
+     "s": "jacaranda"
+    },
+    {
+     "f": 94.7,
+     "s": "947"
+    },
+    {
+     "f": 95.0,
+     "s": "pheli"
+    },
+    {
+     "f": 95.6,
+     "s": "munghana"
+    },
+    {
+     "f": 96.2,
+     "s": "tutfm"
+    },
+    {
+     "f": 96.8,
+     "s": "ikwekwezi"
+    },
+    {
+     "f": 97.5,
+     "s": "r2000"
+    },
+    {
+     "f": 98.7,
+     "s": "power"
+    },
+    {
+     "f": 98.9,
+     "s": "unisa"
+    },
+    {
+     "f": 99.2,
+     "s": "yfm"
+    },
+    {
+     "f": 100.1,
+     "s": "lotus"
+    },
+    {
+     "f": 101.0,
+     "s": "rsg"
+    },
+    {
+     "f": 102.7,
+     "s": "hot1027"
+    },
+    {
+     "f": 103.0,
+     "s": "impact"
+    },
+    {
+     "f": 104.2,
+     "s": "pretoriafm"
+    },
+    {
+     "f": 104.6,
+     "s": "safm"
+    },
+    {
+     "f": 106.0,
+     "s": "702"
+    },
+    {
+     "f": 107.2,
+     "s": "tuks"
+    },
+    {
+     "f": 107.8,
+     "s": "phalaphala"
+    }
+   ]
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "dial": [
+    {
+     "f": 89.0,
+     "s": "5fm"
+    },
+    {
+     "f": 89.5,
+     "s": "bush"
+    },
+    {
+     "f": 90.4,
+     "s": "smile"
+    },
+    {
+     "f": 90.7,
+     "s": "kaapsepunt"
+    },
+    {
+     "f": 91.3,
+     "s": "votc"
+    },
+    {
+     "f": 92.5,
+     "s": "umhlobo"
+    },
+    {
+     "f": 93.0,
+     "s": "metro"
+    },
+    {
+     "f": 94.0,
+     "s": "onefm"
+    },
+    {
+     "f": 94.5,
+     "s": "kfm"
+    },
+    {
+     "f": 96.2,
+     "s": "goodhope"
+    },
+    {
+     "f": 97.8,
+     "s": "lotus"
+    },
+    {
+     "f": 98.2,
+     "s": "zibonele"
+    },
+    {
+     "f": 98.6,
+     "s": "r2000"
+    },
+    {
+     "f": 98.9,
+     "s": "bok"
+    },
+    {
+     "f": 100.4,
+     "s": "r786"
+    },
+    {
+     "f": 101.3,
+     "s": "fmr"
+    },
+    {
+     "f": 103.0,
+     "s": "rsg"
+    },
+    {
+     "f": 104.0,
+     "s": "tygerberg"
+    },
+    {
+     "f": 104.5,
+     "s": "uct"
+    },
+    {
+     "f": 104.9,
+     "s": "heart"
+    },
+    {
+     "f": 106.6,
+     "s": "safm"
+    },
+    {
+     "f": 107.5,
+     "s": "ccfm"
+    }
+   ]
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "dial": [
+    {
+     "f": 87.7,
+     "s": "lotus"
+    },
+    {
+     "f": 88.4,
+     "s": "inanda"
+    },
+    {
+     "f": 89.0,
+     "s": "itheku"
+    },
+    {
+     "f": 89.9,
+     "s": "5fm"
+    },
+    {
+     "f": 90.4,
+     "s": "alansaar"
+    },
+    {
+     "f": 90.8,
+     "s": "ukhozi"
+    },
+    {
+     "f": 91.5,
+     "s": "hindvani"
+    },
+    {
+     "f": 92.0,
+     "s": "umhlobo"
+    },
+    {
+     "f": 93.0,
+     "s": "metro"
+    },
+    {
+     "f": 93.6,
+     "s": "goodnews"
+    },
+    {
+     "f": 94.0,
+     "s": "ecr"
+    },
+    {
+     "f": 94.7,
+     "s": "vibe"
+    },
+    {
+     "f": 96.8,
+     "s": "imbokodo"
+    },
+    {
+     "f": 97.3,
+     "s": "r2000"
+    },
+    {
+     "f": 98.0,
+     "s": "izwi"
+    },
+    {
+     "f": 99.5,
+     "s": "gagasi"
+    },
+    {
+     "f": 101.5,
+     "s": "highway"
+    },
+    {
+     "f": 103.0,
+     "s": "vuma"
+    },
+    {
+     "f": 103.4,
+     "s": "sunrise"
+    },
+    {
+     "f": 104.4,
+     "s": "safm"
+    },
+    {
+     "f": 104.8,
+     "s": "megazone"
+    },
+    {
+     "f": 105.1,
+     "s": "dyr"
+    },
+    {
+     "f": 106.6,
+     "s": "lesedi"
+    },
+    {
+     "f": 107.2,
+     "s": "divine"
+    }
+   ]
+  },
+  {
+   "id": "gqeberha",
+   "name": "Gqeberha",
+   "dial": [
+    {
+     "f": 87.6,
+     "s": "pefm"
+    },
+    {
+     "f": 87.9,
+     "s": "metro"
+    },
+    {
+     "f": 88.3,
+     "s": "ifm"
+    },
+    {
+     "f": 89.2,
+     "s": "5fm"
+    },
+    {
+     "f": 90.6,
+     "s": "luister"
+    },
+    {
+     "f": 91.0,
+     "s": "umhlobo"
+    },
+    {
+     "f": 93.8,
+     "s": "lotus"
+    },
+    {
+     "f": 94.2,
+     "s": "algoa"
+    },
+    {
+     "f": 97.0,
+     "s": "nkqubela"
+    },
+    {
+     "f": 97.5,
+     "s": "r2000"
+    },
+    {
+     "f": 103.8,
+     "s": "kingfisher"
+    },
+    {
+     "f": 107.9,
+     "s": "bayfm"
+    }
+   ]
+  },
+  {
+   "id": "eastlondon",
+   "name": "East London",
+   "dial": [
+    {
+     "f": 88.5,
+     "s": "5fm"
+    },
+    {
+     "f": 89.5,
+     "s": "mdantsane"
+    },
+    {
+     "f": 91.6,
+     "s": "umhlobo"
+    },
+    {
+     "f": 93.8,
+     "s": "izwilethemba"
+    },
+    {
+     "f": 94.8,
+     "s": "algoa"
+    },
+    {
+     "f": 95.8,
+     "s": "kumkani"
+    },
+    {
+     "f": 97.1,
+     "s": "linkfm"
+    },
+    {
+     "f": 98.1,
+     "s": "r2000"
+    },
+    {
+     "f": 98.6,
+     "s": "wildcoast"
+    },
+    {
+     "f": 101.6,
+     "s": "rsg"
+    },
+    {
+     "f": 104.1,
+     "s": "trufm"
+    },
+    {
+     "f": 105.2,
+     "s": "safm"
+    },
+    {
+     "f": 107.7,
+     "s": "metro"
+    }
+   ]
+  },
+  {
+   "id": "bloemfontein",
+   "name": "Bloemfontein",
+   "dial": [
+    {
+     "f": 88.5,
+     "s": "motheo"
+    },
+    {
+     "f": 89.2,
+     "s": "cityradio"
+    },
+    {
+     "f": 89.9,
+     "s": "lesedi"
+    },
+    {
+     "f": 91.6,
+     "s": "5fm"
+    },
+    {
+     "f": 94.8,
+     "s": "umhlobo"
+    },
+    {
+     "f": 96.2,
+     "s": "ofm"
+    },
+    {
+     "f": 97.0,
+     "s": "kovsie"
+    },
+    {
+     "f": 100.6,
+     "s": "rosestad"
+    },
+    {
+     "f": 105.8,
+     "s": "cutfm"
+    }
+   ]
+  },
+  {
+   "id": "polokwane",
+   "name": "Polokwane",
+   "dial": [
+    {
+     "f": 87.8,
+     "s": "pretoriafm"
+    },
+    {
+     "f": 88.3,
+     "s": "thobela"
+    },
+    {
+     "f": 91.0,
+     "s": "jouradio"
+    },
+    {
+     "f": 91.4,
+     "s": "5fm"
+    },
+    {
+     "f": 94.6,
+     "s": "jacaranda"
+    },
+    {
+     "f": 96.0,
+     "s": "capricorn"
+    },
+    {
+     "f": 97.9,
+     "s": "r2000"
+    },
+    {
+     "f": 98.6,
+     "s": "moletsi"
+    },
+    {
+     "f": 99.6,
+     "s": "munghana"
+    },
+    {
+     "f": 101.4,
+     "s": "rsg"
+    },
+    {
+     "f": 102.1,
+     "s": "energy"
+    },
+    {
+     "f": 103.1,
+     "s": "phalaphala"
+    },
+    {
+     "f": 104.1,
+     "s": "ikwekwezi"
+    },
+    {
+     "f": 105.0,
+     "s": "safm"
+    },
+    {
+     "f": 106.7,
+     "s": "metro"
+    }
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "5fm",
+   "name": "5FM",
+   "q": [
+    "5FM"
+   ],
+   "label": "5FM"
+  },
+  {
+   "id": "metro",
+   "name": "Metro FM",
+   "q": [
+    "Metro FM"
+   ],
+   "label": "Metro FM"
+  },
+  {
+   "id": "r2000",
+   "name": "Radio 2000",
+   "q": [
+    "Radio 2000"
+   ],
+   "label": "Radio 2000"
+  },
+  {
+   "id": "safm",
+   "name": "SAfm",
+   "q": [
+    "SAfm"
+   ],
+   "label": "SAfm"
+  },
+  {
+   "id": "rsg",
+   "name": "RSG",
+   "q": [
+    "Radio Sonder Grense",
+    "RSG"
+   ],
+   "label": "RSG"
+  },
+  {
+   "id": "ukhozi",
+   "name": "Ukhozi FM",
+   "q": [
+    "Ukhozi"
+   ],
+   "label": "Ukhozi FM"
+  },
+  {
+   "id": "umhlobo",
+   "name": "Umhlobo Wenene",
+   "q": [
+    "Umhlobo Wenene"
+   ],
+   "label": "Umhlobo Wenene"
+  },
+  {
+   "id": "lesedi",
+   "name": "Lesedi FM",
+   "q": [
+    "Lesedi"
+   ],
+   "label": "Lesedi FM"
+  },
+  {
+   "id": "thobela",
+   "name": "Thobela FM",
+   "q": [
+    "Thobela"
+   ],
+   "label": "Thobela FM"
+  },
+  {
+   "id": "motsweding",
+   "name": "Motsweding FM",
+   "q": [
+    "Motsweding"
+   ],
+   "label": "Motsweding FM"
+  },
+  {
+   "id": "ligwa",
+   "name": "Ligwalagwala FM",
+   "q": [
+    "Ligwalagwala"
+   ],
+   "label": "Ligwalagwala FM"
+  },
+  {
+   "id": "munghana",
+   "name": "Munghana Lonene",
+   "q": [
+    "Munghana Lonene"
+   ],
+   "label": "Munghana Lonene"
+  },
+  {
+   "id": "ikwekwezi",
+   "name": "iKwekwezi FM",
+   "q": [
+    "Ikwekwezi"
+   ],
+   "label": "iKwekwezi FM"
+  },
+  {
+   "id": "phalaphala",
+   "name": "Phalaphala FM",
+   "q": [
+    "Phalaphala"
+   ],
+   "label": "Phalaphala FM"
+  },
+  {
+   "id": "lotus",
+   "name": "Lotus FM",
+   "q": [
+    "Lotus FM"
+   ],
+   "label": "Lotus FM"
+  },
+  {
+   "id": "goodhope",
+   "name": "Good Hope FM",
+   "q": [
+    "Good Hope FM"
+   ],
+   "label": "Good Hope FM"
+  },
+  {
+   "id": "trufm",
+   "name": "TruFM",
+   "q": [
+    "Tru FM",
+    "TruFM"
+   ],
+   "label": "TruFM"
+  },
+  {
+   "id": "702",
+   "name": "Radio 702",
+   "q": [
+    "702"
+   ],
+   "label": "Radio 702"
+  },
+  {
+   "id": "947",
+   "name": "947",
+   "q": [
+    "947"
+   ],
+   "label": "947"
+  },
+  {
+   "id": "kaya",
+   "name": "Kaya 959",
+   "q": [
+    "Kaya"
+   ],
+   "label": "Kaya 959"
+  },
+  {
+   "id": "jacaranda",
+   "name": "Jacaranda FM",
+   "q": [
+    "Jacaranda"
+   ],
+   "label": "Jacaranda FM"
+  },
+  {
+   "id": "power",
+   "name": "Power 98.7",
+   "q": [
+    "Power 98.7",
+    "Power FM"
+   ],
+   "label": "Power 98.7"
+  },
+  {
+   "id": "yfm",
+   "name": "YFM",
+   "q": [
+    "YFM"
+   ],
+   "label": "YFM"
+  },
+  {
+   "id": "hot1027",
+   "name": "Hot 102.7",
+   "q": [
+    "Hot 102.7",
+    "Hot 1027"
+   ],
+   "label": "Hot 102.7"
+  },
+  {
+   "id": "chai",
+   "name": "Chai FM",
+   "q": [
+    "Chai FM"
+   ],
+   "label": "Chai FM"
+  },
+  {
+   "id": "jozi",
+   "name": "Jozi FM",
+   "q": [
+    "Jozi FM"
+   ],
+   "label": "Jozi FM"
+  },
+  {
+   "id": "vow",
+   "name": "VOW FM",
+   "q": [
+    "VOW FM"
+   ],
+   "label": "VOW FM"
+  },
+  {
+   "id": "alex",
+   "name": "Alex FM",
+   "q": [
+    "Alex FM"
+   ],
+   "label": "Alex FM"
+  },
+  {
+   "id": "cosmo",
+   "name": "Cosmo FM",
+   "q": [
+    "Cosmo FM"
+   ],
+   "label": "Cosmo FM"
+  },
+  {
+   "id": "starfm",
+   "name": "Star FM",
+   "q": [
+    "Star FM"
+   ],
+   "label": "Star FM"
+  },
+  {
+   "id": "mixfm",
+   "name": "Mix FM",
+   "q": [
+    "Mix FM"
+   ],
+   "label": "Mix FM"
+  },
+  {
+   "id": "ujfm",
+   "name": "UJFM",
+   "q": [
+    "UJFM",
+    "UJ FM"
+   ],
+   "label": "UJFM"
+  },
+  {
+   "id": "kofifi",
+   "name": "Kofifi FM",
+   "q": [
+    "Kofifi"
+   ],
+   "label": "Kofifi FM"
+  },
+  {
+   "id": "eldos",
+   "name": "Eldos FM",
+   "q": [
+    "Eldos"
+   ],
+   "label": "Eldos FM"
+  },
+  {
+   "id": "ekfm",
+   "name": "EK FM",
+   "q": [
+    "EK FM"
+   ],
+   "label": "EK FM"
+  },
+  {
+   "id": "midcities",
+   "name": "Midcities 107.4",
+   "q": [
+    "Midcities"
+   ],
+   "label": "Midcities 107.4"
+  },
+  {
+   "id": "groot",
+   "name": "Groot FM",
+   "q": [
+    "Groot FM"
+   ],
+   "label": "Groot FM"
+  },
+  {
+   "id": "sosha",
+   "name": "Sosha FM",
+   "q": [
+    "Sosha"
+   ],
+   "label": "Sosha FM"
+  },
+  {
+   "id": "tshwane",
+   "name": "Tshwane FM",
+   "q": [
+    "Tshwane FM"
+   ],
+   "label": "Tshwane FM"
+  },
+  {
+   "id": "pheli",
+   "name": "Pheli FM",
+   "q": [
+    "Pheli"
+   ],
+   "label": "Pheli FM"
+  },
+  {
+   "id": "tutfm",
+   "name": "TUT FM",
+   "q": [
+    "TUT FM"
+   ],
+   "label": "TUT FM"
+  },
+  {
+   "id": "unisa",
+   "name": "Unisa Radio",
+   "q": [
+    "Unisa Radio"
+   ],
+   "label": "Unisa Radio"
+  },
+  {
+   "id": "impact",
+   "name": "Impact Radio",
+   "q": [
+    "Impact Radio"
+   ],
+   "label": "Impact Radio"
+  },
+  {
+   "id": "pretoriafm",
+   "name": "Pretoria FM",
+   "q": [
+    "Pretoria FM"
+   ],
+   "label": "Pretoria FM"
+  },
+  {
+   "id": "tuks",
+   "name": "Tuks FM",
+   "q": [
+    "Tuks FM",
+    "TuksFM"
+   ],
+   "label": "Tuks FM"
+  },
+  {
+   "id": "bush",
+   "name": "Bush Radio",
+   "q": [
+    "Bush Radio"
+   ],
+   "label": "Bush Radio"
+  },
+  {
+   "id": "votc",
+   "name": "Voice of the Cape",
+   "q": [
+    "Voice of the Cape"
+   ],
+   "label": "Voice of the Cape"
+  },
+  {
+   "id": "smile",
+   "name": "Smile 90.4",
+   "q": [
+    "Smile 90.4",
+    "Smile FM"
+   ],
+   "label": "Smile 90.4"
+  },
+  {
+   "id": "kaapsepunt",
+   "name": "Kaap se Punt",
+   "q": [
+    "Kaap se Punt"
+   ],
+   "label": "Kaap se Punt"
+  },
+  {
+   "id": "onefm",
+   "name": "One FM",
+   "q": [
+    "One FM 94"
+   ],
+   "label": "One FM"
+  },
+  {
+   "id": "kfm",
+   "name": "Kfm 94.5",
+   "q": [
+    "Kfm"
+   ],
+   "label": "Kfm 94.5"
+  },
+  {
+   "id": "fmr",
+   "name": "Fine Music Radio",
+   "q": [
+    "Fine Music Radio"
+   ],
+   "label": "Fine Music Radio"
+  },
+  {
+   "id": "zibonele",
+   "name": "Zibonele FM",
+   "q": [
+    "Zibonele"
+   ],
+   "label": "Zibonele FM"
+  },
+  {
+   "id": "bok",
+   "name": "Bok Radio",
+   "q": [
+    "Bok Radio"
+   ],
+   "label": "Bok Radio"
+  },
+  {
+   "id": "r786",
+   "name": "Radio 786",
+   "q": [
+    "Radio 786"
+   ],
+   "label": "Radio 786"
+  },
+  {
+   "id": "tygerberg",
+   "name": "Radio Tygerberg",
+   "q": [
+    "Tygerberg"
+   ],
+   "label": "Radio Tygerberg"
+  },
+  {
+   "id": "uct",
+   "name": "UCT Radio",
+   "q": [
+    "UCT Radio"
+   ],
+   "label": "UCT Radio"
+  },
+  {
+   "id": "heart",
+   "name": "Heart 104.9",
+   "q": [
+    "Heart 104.9",
+    "Heart FM"
+   ],
+   "label": "Heart 104.9"
+  },
+  {
+   "id": "ccfm",
+   "name": "CCFM",
+   "q": [
+    "CCFM"
+   ],
+   "label": "CCFM"
+  },
+  {
+   "id": "inanda",
+   "name": "Inanda FM",
+   "q": [
+    "Inanda"
+   ],
+   "label": "Inanda FM"
+  },
+  {
+   "id": "itheku",
+   "name": "Itheku FM",
+   "q": [
+    "Itheku"
+   ],
+   "label": "Itheku FM"
+  },
+  {
+   "id": "alansaar",
+   "name": "Al Ansaar",
+   "q": [
+    "Al Ansaar"
+   ],
+   "label": "Al Ansaar"
+  },
+  {
+   "id": "hindvani",
+   "name": "Hindvani",
+   "q": [
+    "Hindvani"
+   ],
+   "label": "Hindvani"
+  },
+  {
+   "id": "goodnews",
+   "name": "Good News Radio",
+   "q": [
+    "Good News Community Radio",
+    "GNCR"
+   ],
+   "label": "Good News Radio"
+  },
+  {
+   "id": "ecr",
+   "name": "East Coast Radio",
+   "q": [
+    "East Coast Radio"
+   ],
+   "label": "East Coast Radio"
+  },
+  {
+   "id": "vibe",
+   "name": "Vibe FM",
+   "q": [
+    "Vibe FM"
+   ],
+   "label": "Vibe FM"
+  },
+  {
+   "id": "imbokodo",
+   "name": "Imbokodo FM",
+   "q": [
+    "Imbokodo"
+   ],
+   "label": "Imbokodo FM"
+  },
+  {
+   "id": "izwi",
+   "name": "Izwi Lomzansi",
+   "q": [
+    "Izwi Lomzansi",
+    "Izwi Lomzanzi"
+   ],
+   "label": "Izwi Lomzansi"
+  },
+  {
+   "id": "gagasi",
+   "name": "Gagasi FM",
+   "q": [
+    "Gagasi"
+   ],
+   "label": "Gagasi FM"
+  },
+  {
+   "id": "highway",
+   "name": "Highway Radio",
+   "q": [
+    "Highway Radio"
+   ],
+   "label": "Highway Radio"
+  },
+  {
+   "id": "vuma",
+   "name": "Vuma FM",
+   "q": [
+    "Vuma"
+   ],
+   "label": "Vuma FM"
+  },
+  {
+   "id": "sunrise",
+   "name": "Sunrise FM",
+   "q": [
+    "Sunrise FM"
+   ],
+   "label": "Sunrise FM"
+  },
+  {
+   "id": "megazone",
+   "name": "Megazone",
+   "q": [
+    "Megazone"
+   ],
+   "label": "Megazone"
+  },
+  {
+   "id": "dyr",
+   "name": "DYR",
+   "q": [
+    "DYR"
+   ],
+   "label": "DYR"
+  },
+  {
+   "id": "divine",
+   "name": "Divine Touch",
+   "q": [
+    "Divine Touch"
+   ],
+   "label": "Divine Touch"
+  },
+  {
+   "id": "pefm",
+   "name": "PE FM",
+   "q": [
+    "PEFM",
+    "PE FM"
+   ],
+   "label": "PE FM"
+  },
+  {
+   "id": "ifm",
+   "name": "IFM",
+   "q": [
+    "IFM 88.3"
+   ],
+   "label": "IFM"
+  },
+  {
+   "id": "luister",
+   "name": "Luister FM",
+   "q": [
+    "Luister FM"
+   ],
+   "label": "Luister FM"
+  },
+  {
+   "id": "algoa",
+   "name": "Algoa FM",
+   "q": [
+    "Algoa"
+   ],
+   "label": "Algoa FM"
+  },
+  {
+   "id": "nkqubela",
+   "name": "Nkqubela FM",
+   "q": [
+    "Nkqubela"
+   ],
+   "label": "Nkqubela FM"
+  },
+  {
+   "id": "kingfisher",
+   "name": "Kingfisher FM",
+   "q": [
+    "Kingfisher FM"
+   ],
+   "label": "Kingfisher FM"
+  },
+  {
+   "id": "bayfm",
+   "name": "Bay FM",
+   "q": [
+    "Bay FM"
+   ],
+   "label": "Bay FM"
+  },
+  {
+   "id": "mdantsane",
+   "name": "Mdantsane FM",
+   "q": [
+    "Mdantsane"
+   ],
+   "label": "Mdantsane FM"
+  },
+  {
+   "id": "linkfm",
+   "name": "Link FM",
+   "q": [
+    "Link FM"
+   ],
+   "label": "Link FM"
+  },
+  {
+   "id": "izwilethemba",
+   "name": "Izwi Lethemba",
+   "q": [
+    "Izwi Lethemba"
+   ],
+   "label": "Izwi Lethemba"
+  },
+  {
+   "id": "kumkani",
+   "name": "Kumkani FM",
+   "q": [
+    "Kumkani"
+   ],
+   "label": "Kumkani FM"
+  },
+  {
+   "id": "wildcoast",
+   "name": "Wild Coast Radio",
+   "q": [
+    "Wild Coast"
+   ],
+   "label": "Wild Coast Radio"
+  },
+  {
+   "id": "motheo",
+   "name": "Motheo FM",
+   "q": [
+    "Motheo"
+   ],
+   "label": "Motheo FM"
+  },
+  {
+   "id": "cityradio",
+   "name": "City Radio",
+   "q": [
+    "City Radio 89.2"
+   ],
+   "label": "City Radio"
+  },
+  {
+   "id": "ofm",
+   "name": "OFM",
+   "q": [
+    "OFM"
+   ],
+   "label": "OFM"
+  },
+  {
+   "id": "kovsie",
+   "name": "Kovsie FM",
+   "q": [
+    "Kovsie"
+   ],
+   "label": "Kovsie FM"
+  },
+  {
+   "id": "rosestad",
+   "name": "Radio Rosestad",
+   "q": [
+    "Rosestad"
+   ],
+   "label": "Radio Rosestad"
+  },
+  {
+   "id": "cutfm",
+   "name": "CUT FM",
+   "q": [
+    "CUT FM"
+   ],
+   "label": "CUT FM"
+  },
+  {
+   "id": "jouradio",
+   "name": "Jou Radio",
+   "q": [
+    "Jou Radio"
+   ],
+   "label": "Jou Radio"
+  },
+  {
+   "id": "capricorn",
+   "name": "Capricorn FM",
+   "q": [
+    "Capricorn FM"
+   ],
+   "label": "Capricorn FM"
+  },
+  {
+   "id": "moletsi",
+   "name": "Moletsi FM",
+   "q": [
+    "Moletsi"
+   ],
+   "label": "Moletsi FM"
+  },
+  {
+   "id": "energy",
+   "name": "Energy FM",
+   "q": [
+    "Energy FM"
+   ],
+   "label": "Energy FM"
+  }
+ ]
+}
