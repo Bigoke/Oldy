@@ -28,7 +28,7 @@ object DspParams {
     @Volatile var version = 0
     val bands = floatArrayOf(60f, 150f, 400f, 1000f, 2400f, 6000f, 15000f)
     fun setEq(i: Int, db: Float) { val e = eq.copyOf(); e[i] = db; eq = e; version++ }
-    fun setTransistor(on: Boolean) { transistor = on; version++ }
+    fun enableTransistor(on: Boolean) { transistor = on; version++ }
 }
 
 class Biquad {

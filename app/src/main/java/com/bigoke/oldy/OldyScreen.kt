@@ -286,10 +286,10 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
                             if (!moved) {
                                 e.haptics.thud(0.9f)
                                 when (togKey) {
-                                    "transistor" -> e.setTransistor(!e.transistor)
-                                    "poor" -> e.setPoorSignal(!e.poorSignal)
-                                    "vibe" -> e.setVibration(!e.vibration)
-                                    "labels" -> e.setDialLabels(!e.dialLabels)
+                                    "transistor" -> e.switchTransistor(!e.transistor)
+                                    "poor" -> e.switchPoorSignal(!e.poorSignal)
+                                    "vibe" -> e.switchVibration(!e.vibration)
+                                    "labels" -> e.switchDialLabels(!e.dialLabels)
                                 }
                             }
                         }

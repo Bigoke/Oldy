@@ -88,7 +88,7 @@ object RadioEngine {
         vibration = prefs.vibration; dialLabels = prefs.dialLabels
         haptics.enabled = vibration
         val e = prefs.eq(); for (i in 0 until 7) { eq[i] = e[i]; DspParams.setEq(i, e[i]) }
-        DspParams.setTransistor(transistor)
+        DspParams.enableTransistor(transistor)
         ensurePlayer()
         if (poweredOn) static.start()
         retarget()
@@ -154,10 +154,10 @@ object RadioEngine {
         regionIdx = i; prefs.region = i; retarget()
     }
     fun setScene(i: Int) { sceneIdx = i; prefs.scene = i }
-    fun setTransistor(on: Boolean) { transistor = on; prefs.transistor = on; DspParams.setTransistor(on) }
-    fun setPoorSignal(on: Boolean) { poorSignal = on; prefs.poorSignal = on }
-    fun setVibration(on: Boolean) { vibration = on; prefs.vibration = on; haptics.enabled = on }
-    fun setDialLabels(on: Boolean) { dialLabels = on; prefs.dialLabels = on }
+    fun switchTransistor(on: Boolean) { transistor = on; prefs.transistor = on; DspParams.enableTransistor(on) }
+    fun switchPoorSignal(on: Boolean) { poorSignal = on; prefs.poorSignal = on }
+    fun switchVibration(on: Boolean) { vibration = on; prefs.vibration = on; haptics.enabled = on }
+    fun switchDialLabels(on: Boolean) { dialLabels = on; prefs.dialLabels = on }
     fun setEq(i: Int, db: Float) { eq[i] = db; DspParams.setEq(i, db) }
     fun commitEq(i: Int) { prefs.setEq(i, eq[i]) }
 
