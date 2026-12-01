@@ -18,7 +18,7 @@ class Prefs(context: Context) {
         get() = sp.getInt("scene", 0)
         set(v) = sp.edit().putInt("scene", v).apply()
     var transistor: Boolean
-        get() = sp.getBoolean("transistor", true)
+        get() = sp.getBoolean("transistor", false)
         set(v) = sp.edit().putBoolean("transistor", v).apply()
     var poorSignal: Boolean
         get() = sp.getBoolean("poor", false)
