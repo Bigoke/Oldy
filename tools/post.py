@@ -51,7 +51,13 @@ webp(F + '/back.png', 'back.webp', 92)
 # shadow: keep only alpha (black), soften slightly
 sh = Image.open(F + '/shadow.png').convert('RGBA')
 a = np.array(sh)[..., 3]
-out = np.zeros((a.shape[0], a.shape[1], 4), np.uint8); out[..., 3] = a
+hh, ww = a.shape
+def ramp1(n, frac):
+    t = np.clip(np.minimum(np.arange(n), np.arange(n)[::-1]) / (n * frac), 0, 1); return t * t * (3 - 2 * t)
+wx = ramp1(ww, 0.14)
+wy = np.clip(np.arange(hh) / (hh * 0.30), 0, 1); wy = wy * wy * (3 - 2 * wy)
+a = (a.astype(np.float32) * np.outer(wy, wx)).astype(np.uint8)
+out = np.zeros((hh, ww, 4), np.uint8); out[..., 3] = a
 Image.fromarray(out).save(OUT + '/shadow.webp', 'WEBP', quality=88, method=6)
 for f in glob.glob(F + '/knob_*.png') + glob.glob(F + '/tog_*.png') + glob.glob(F + '/sel_*.png'):
     webp(f, os.path.basename(f).replace('.png', '.webp'), 92)
