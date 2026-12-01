@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -39,6 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 import androidx.core.content.res.ResourcesCompat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -105,6 +107,10 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
     val flip = remember { Animatable(0f) }          // 0 = front, 180 = back
     val selAngle = remember { L.selectors.keys.associateWith { Animatable(0f) } }
     var flipped by remember { mutableStateOf(false) }
+    // camera: 0 = whole radio, 1 = close on tuning knob + dial, 2 = close on volume, 3 = service panel
+    val camK = remember { Animatable(0f) }
+    var camMode by remember { mutableIntStateOf(0) }
+    val camJob = remember { arrayOfNulls<Job>(1) }
 
     val typeface = remember { ResourcesCompat.getFont(ctx, R.font.antonio) ?: Typeface.DEFAULT }
     val paint = remember { Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG) }
@@ -147,7 +153,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
         }
     }
 
-    fun xf(): Xf {
+    fun baseXf(): Xf {
         val w = screen.width.toFloat(); val h = screen.height.toFloat()
         val cover = max(w / CW, h / CH)
         val fit = min(w * 0.975f / L.radio.width(), h * 0.99f / L.radio.height())
@@ -155,13 +161,62 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
         return Xf(s, w / 2f - CW / 2f * s, h / 2f - CH / 2f * s)
     }
 
+    /** Current camera: the base framing, dollied in around an anchor point. */
+    fun xf(): Xf {
+        val b = baseXf()
+        val k = camK.value
+        if (k <= 0.0005f || camMode == 0) return b
+        val w = screen.width.toFloat(); val h = screen.height.toFloat()
+        val ax: Float; val ay: Float; val z: Float; val tx: Float; val ty: Float
+        when (camMode) {
+            1 -> { ax = L.tune.cx; ay = L.tune.cy; z = 1.6f; tx = b.x(ax); ty = b.y(ay) }
+            2 -> { ax = L.vol.cx; ay = L.vol.cy; z = 1.5f; tx = b.x(ax); ty = b.y(ay) }
+            else -> {
+                ax = L.plate.centerX(); ay = L.plate.centerY()
+                z = min(w * 0.975f / (L.plate.width() * b.s), h * 0.975f / (L.plate.height() * b.s)).coerceAtLeast(1f)
+                tx = w / 2f; ty = h / 2f
+            }
+        }
+        val s = b.s * (1f + (z - 1f) * k)
+        val sx = b.x(ax) + (tx - b.x(ax)) * k
+        val sy = b.y(ay) + (ty - b.y(ay)) * k
+        return Xf(s, sx - ax * s, sy - ay * s)
+    }
+
+    fun knobZoomIn(m: Int) {
+        camJob[0]?.cancel()
+        if (camK.value > 0.01f && camMode != m && camMode != 0) {
+            camJob[0] = scope.launch { camK.animateTo(1f, spring(dampingRatio = 0.9f, stiffness = 260f)) }
+            return
+        }
+        camMode = m
+        camJob[0] = scope.launch { camK.animateTo(1f, spring(dampingRatio = 0.9f, stiffness = 260f)) }
+    }
+
+    fun knobZoomOutLater() {
+        camJob[0]?.cancel()
+        camJob[0] = scope.launch {
+            delay(1400)
+            camK.animateTo(0f, spring(dampingRatio = 1f, stiffness = 90f))
+            camMode = 0
+        }
+    }
+
     fun flipTo(back: Boolean) {
         scope.launch {
             if (back && !backLoaded) return@launch
+            camJob[0]?.cancel()
+            if (camK.value > 0f) { camK.animateTo(0f, spring(dampingRatio = 1f, stiffness = 300f)) }
+            camMode = 0
             flipped = back
             e.haptics.click(0.5f)
             flip.animateTo(if (back) 180f else 0f, spring(dampingRatio = 0.78f, stiffness = 170f))
             e.haptics.thud(0.35f)
+            if (back) {
+                // lean in so the service panel fills the screen
+                camMode = 3
+                camK.animateTo(1f, spring(dampingRatio = 0.92f, stiffness = 110f))
+            }
         }
     }
 
@@ -214,6 +269,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
                     when (mode) {
                         Drag.TUNE, Drag.VOL -> {
                             val k = if (mode == Drag.TUNE) L.tune else L.vol
+                            knobZoomIn(if (mode == Drag.TUNE) 1 else 2)
                             var last = atan2(p0.y - k.cy, p0.x - k.cx)
                             var lastTick = floor(e.freq * 10f).toInt()
                             var lastVolTick = floor(e.volAngle / 12f).toInt()
@@ -223,7 +279,8 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
                                 val ev = awaitPointerEvent()
                                 val ch: PointerInputChange = ev.changes.firstOrNull { it.id == down.id } ?: break
                                 if (!ch.pressed) break
-                                val q = Offset(t.u(ch.position.x), t.v(ch.position.y))
+                                val tt = xf()
+                                val q = Offset(tt.u(ch.position.x), tt.v(ch.position.y))
                                 if (hypot(q.x - k.cx, q.y - k.cy) > k.r * 0.22f) {
                                     val a = atan2(q.y - k.cy, q.x - k.cx)
                                     val d = wrapDeg(((a - last) * 180f / PI).toFloat())
@@ -250,6 +307,7 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
                                 }
                                 ch.consume()
                             }
+                            knobZoomOutLater()
                             if (mode == Drag.TUNE) {
                                 // AFC: a slightly mistuned station is pulled in, as on the real thing
                                 val st = e.nearestStation()
@@ -307,7 +365,8 @@ fun OldyScreen(gfx: Gfx, photoVersion: Int, onPickPhoto: () -> Unit) {
                                 val ev = awaitPointerEvent()
                                 val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
                                 if (!ch.pressed) break
-                                val q = Offset(t.u(ch.position.x), t.v(ch.position.y))
+                                val tt = xf()
+                                val q = Offset(tt.u(ch.position.x), tt.v(ch.position.y))
                                 if ((ch.position - down.position).getDistance() > 18f) moved = true
                                 if (moved && hypot(q.x - sel.cx, q.y - sel.cy) > L.cm * 0.3f) {
                                     val a = atan2(q.y - sel.cy, q.x - sel.cx)
@@ -438,15 +497,15 @@ private fun DrawScope.drawFront(gfx: Gfx, t: Xf, paint: Paint, add: Paint, ink: 
                     val r = t.rect(L.dialLabel)
                     val name = st.station.label.uppercase()
                     ink.alpha = (lock * 225).toInt()
-                    ink.textSize = r.height() * 0.34f
+                    ink.textSize = r.height() * 0.42f
                     ink.letterSpacing = 0.06f
                     val maxW = r.width() * 0.94f
                     val w = ink.measureText(name)
                     if (w > maxW) ink.textSize *= maxW / w
-                    nc.drawText(name, r.centerX(), r.top + r.height() * 0.50f, ink)
-                    ink.textSize = r.height() * 0.17f
+                    nc.drawText(name, r.centerX(), r.top + r.height() * 0.52f, ink)
+                    ink.textSize = r.height() * 0.21f
                     ink.letterSpacing = 0.18f
-                    nc.drawText(String.format(java.util.Locale.US, "%.1f MC", st.freq), r.centerX(), r.top + r.height() * 0.76f, ink)
+                    nc.drawText(String.format(java.util.Locale.US, "%.1f MC", st.freq), r.centerX(), r.top + r.height() * 0.80f, ink)
                 }
             }
         }
