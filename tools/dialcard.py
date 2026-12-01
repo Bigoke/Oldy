@@ -22,12 +22,12 @@ im=Image.fromarray((img*255).astype(np.uint8))
 d=ImageDraw.Draw(im)
 ink=(38,38,40)
 F='/home/claude/work/fonts/'
-num=ImageFont.truetype(F+'Antonio.ttf',int(0.66*PX)); num.set_variation_by_axes([300])
-small=ImageFont.truetype(F+'Antonio.ttf',int(0.19*PX)); small.set_variation_by_axes([400])
-lab=ImageFont.truetype(F+'Antonio.ttf',int(0.66*PX)); lab.set_variation_by_axes([300])
-tiny=ImageFont.truetype(F+'Antonio.ttf',int(0.22*PX)); tiny.set_variation_by_axes([500])
+num=ImageFont.truetype(F+'Antonio.ttf',int(0.92*PX)); num.set_variation_by_axes([380])
+small=ImageFont.truetype(F+'Antonio.ttf',int(0.25*PX)); small.set_variation_by_axes([450])
+lab=ImageFont.truetype(F+'Antonio.ttf',int(0.92*PX)); lab.set_variation_by_axes([380])
+tiny=ImageFont.truetype(F+'Antonio.ttf',int(0.30*PX)); tiny.set_variation_by_axes([500])
 # ruler
-rv=2.50
+rv=2.42
 lw=max(2,int(0.018*PX))
 d.line([(X(fx(88)),V(rv)),(X(fx(108)),V(rv))],fill=ink,width=lw)
 for i in range(0,201):
@@ -39,13 +39,13 @@ for i in range(0,201):
     x=X(fx(f)); d.line([(x,V(rv)),(x,V(rv+L))],fill=ink,width=lw)
 for k in range(11):
     x=X(X88+k*(X108-X88)/10)
-    d.text((x,V(rv+0.38)),str(k),font=small,fill=ink,anchor='mm')
+    d.text((x,V(rv+0.46)),str(k),font=small,fill=ink,anchor='mm')
 # main numbers
 for f in range(88,109,2):
-    d.text((X(fx(f)),V(1.62)),str(f),font=num,fill=ink,anchor='mm')
+    d.text((X(fx(f)),V(1.55)),str(f),font=num,fill=ink,anchor='mm')
 # label
-d.text((X(10.9),V(1.62)),'FM',font=tiny,fill=ink,anchor='lm')
-d.text((X(11.45),V(1.62)),'MC',font=lab,fill=ink,anchor='lm')
+d.text((X(10.2),V(1.55)),'FM',font=tiny,fill=ink,anchor='lm')
+d.text((X(10.95),V(1.55)),'MC',font=lab,fill=ink,anchor='lm')
 # faint lower green line + ghost secondary scale
 g=(120,168,150)
 d.line([(X(-13.5),V(0.62)),(X(13.6),V(0.62))],fill=g,width=max(2,int(0.012*PX)))

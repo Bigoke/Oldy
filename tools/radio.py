@@ -352,7 +352,7 @@ PF = YB - 0.10  # plate face (facing +Y)
 def btext(name, s, size, sx, z, font='ArchivoNarrow.ttf', mat=M_ink, align='CENTER', spacing=1.0, ext=0.002, var=None):
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = s
     cu.font = bpy.data.fonts.load(FONTS + font); cu.size = size; cu.align_x = align; cu.align_y = 'CENTER'
-    cu.space_character = spacing; cu.extrude = ext
+    cu.space_character = spacing; cu.extrude = ext; cu.space_line = 0.95
     ob = link(bpy.data.objects.new(name, cu))
     ob.rotation_euler = (math.radians(90), 0, math.radians(180)); ob.location = (bx(sx), PF + 0.003, z)
     ob.data.materials.append(mat); return ob
@@ -375,8 +375,8 @@ for i, (sx, z) in enumerate([(-13.1, 13.5), (13.1, 13.5), (-13.1, 1.7), (13.1, 1
     screw(f'screw{i}', sx, z)
 # header
 btext('b_brand', 'OLDY', 0.62, -12.2, 13.35, font='Michroma-Regular.ttf.ttf', align='LEFT', spacing=1.3, ext=0.003)
-btext('b_model', 'MODEL FM-66  ·  SOLID STATE  ·  MADE IN SOUTH AFRICA', 0.26, -6.9, 13.33, align='LEFT', spacing=1.15)
-btext('b_turn', 'TAP CASE TO TURN RADIO', 0.24, 12.1, 13.33, align='RIGHT', spacing=1.15)
+btext('b_model', 'MODEL FM-66  ·  SOLID STATE  ·  MADE IN SOUTH AFRICA', 0.30, -6.9, 13.33, align='LEFT', spacing=1.15)
+btext('b_turn', 'TAP CASE TO TURN RADIO', 0.30, 12.1, 13.33, align='RIGHT', spacing=1.15)
 bline('b_hl', -12.2, 12.85, 12.1, 12.85, w=0.025)
 
 # chicken-head selector knob
@@ -422,21 +422,21 @@ for key, (sx, z, title, labels) in SELS.items():
     holder.rotation_euler = (0, 0, math.radians(180))  # face +Y
     kn.parent = holder
     sel_objs[key] = holder
-    btext('t_' + key, title, 0.27, sx, z + 2.55, font='Michroma-Regular.ttf.ttf', spacing=1.2)
+    btext('t_' + key, title, 0.32, sx, z + 2.55, font='Michroma-Regular.ttf.ttf', spacing=1.2)
     for i, lab in enumerate(labels):
         a = math.radians(sel_angle(i))
         tx, tz = math.sin(a), math.cos(a)
         bline(f'tick_{key}{i}', sx + 1.08 * tx, z + 1.08 * tz, sx + 1.32 * tx, z + 1.32 * tz, w=0.035)
         al = 'CENTER' if abs(tx) < 0.3 else ('LEFT' if tx > 0 else 'RIGHT')
         R = 1.52
-        btext(f'l_{key}{i}', lab, 0.27, sx + R * tx + (0.05 if al == 'LEFT' else -0.05 if al == 'RIGHT' else 0), z + R * tz + (0.12 if al == 'CENTER' else 0), align=al, spacing=1.05)
+        btext(f'l_{key}{i}', lab, 0.33, sx + R * tx + ((0.05 + (0.14 if abs(tx) < 0.5 else 0)) if al == 'LEFT' else -(0.05 + (0.14 if abs(tx) < 0.5 else 0)) if al == 'RIGHT' else 0), z + R * tz + (0.12 if al == 'CENTER' else 0), align=al, spacing=1.05)
 def set_sel(key, deg):
     # rotate knob about the axis pointing out of panel (+Y world)
     kn = bpy.data.objects[key + '_knob']
     kn.rotation_euler = (0, math.radians(deg), 0)
 
 # toggles
-TOG = [('TRANSISTOR SOUND', 'transistor'), ('POOR SIGNAL', 'poor'), ('VIBRATION', 'vibe'), ('DIAL LABELS', 'labels')]
+TOG = [('TRANSISTOR\nSOUND', 'transistor'), ('POOR\nSIGNAL', 'poor'), ('VIBRATION', 'vibe'), ('DIAL\nLABELS', 'labels')]
 TOG_SX = 10.9
 TOG_Z = [10.55, 7.85, 5.15, 2.45]
 def toggle(name, sx, z):
@@ -466,9 +466,9 @@ def toggle(name, sx, z):
 tog_objs = {}
 for (title, key), z in zip(TOG, TOG_Z):
     tog_objs[key] = toggle('tog_' + key, TOG_SX, z)
-    btext('t_tog' + key, title, 0.28, TOG_SX - 1.2, z + 0.32, align='RIGHT', spacing=1.12)
-    btext('t_on' + key, 'ON', 0.23, TOG_SX + 0.95, z + 0.55, align='LEFT')
-    btext('t_off' + key, 'OFF', 0.23, TOG_SX + 0.95, z - 0.55, align='LEFT')
+    btext('t_tog' + key, title, 0.36, TOG_SX - 1.0, z, align='RIGHT', spacing=1.08)
+    btext('t_on' + key, 'ON', 0.30, TOG_SX + 0.95, z + 0.55, align='LEFT')
+    btext('t_off' + key, 'OFF', 0.30, TOG_SX + 0.95, z - 0.55, align='LEFT')
 def set_toggle(key, on):
     tog_objs[key].rotation_euler = (math.radians(22 if on else -22), 0, 0)
 for k in tog_objs: set_toggle(k, False)
@@ -479,22 +479,22 @@ bline('b_div2', 7.0, 1.8, 7.0, 12.2, w=0.02)
 EQ_BANDS = ['60', '150', '400', '1K', '2.4K', '6K', '15K']
 EQ_X0, EQ_DX = -1.25, 1.22
 EQ_Z0, EQ_Z1 = 3.1, 10.4   # slot travel (bottom/top of cap centre)
-btext('t_eq', 'GRAPHIC EQUALIZER', 0.27, EQ_X0 + 3 * EQ_DX, 11.75, font='Michroma-Regular.ttf.ttf', spacing=1.2)
+btext('t_eq', 'GRAPHIC EQUALIZER', 0.32, EQ_X0 + 3 * EQ_DX, 11.75, font='Michroma-Regular.ttf.ttf', spacing=1.2)
 for i, lab in enumerate(EQ_BANDS):
     sx = EQ_X0 + i * EQ_DX
     c = box(f'eqcut{i}', bx(sx) - 0.07, bx(sx) + 0.07, PF - 0.4, PF + 0.5, EQ_Z0 - 0.35, EQ_Z1 + 0.35, bevel=0.06, seg=3)
     boolean(bplate, c)
     box(f'eqslot{i}', bx(sx) - 0.075, bx(sx) + 0.075, PF - 0.3, PF - 0.02, EQ_Z0 - 0.36, EQ_Z1 + 0.36, M_slot)
-    btext(f't_eqf{i}', lab, 0.27, sx, EQ_Z0 - 0.95, spacing=1.05)
-btext('t_hz', 'Hz', 0.2, EQ_X0 + 6 * EQ_DX + 0.75, EQ_Z0 - 0.95, align='LEFT')
+    btext(f't_eqf{i}', lab, 0.34, sx, EQ_Z0 - 0.95, spacing=1.05)
+btext('t_hz', 'Hz', 0.26, EQ_X0 - 0.62, EQ_Z0 - 0.95, align='RIGHT')
 for db, z in [('+12', EQ_Z1), ('+6', (EQ_Z0 + EQ_Z1) / 2 + (EQ_Z1 - EQ_Z0) / 4), ('0', (EQ_Z0 + EQ_Z1) / 2), ('-6', (EQ_Z0 + EQ_Z1) / 2 - (EQ_Z1 - EQ_Z0) / 4), ('-12', EQ_Z0)]:
-    btext('t_db' + db, db, 0.24, EQ_X0 - 0.62, z, align='RIGHT')
+    btext('t_db' + db, db, 0.30, EQ_X0 - 0.62, z, align='RIGHT')
     for i in range(7):
         sx = EQ_X0 + i * EQ_DX
         w = 0.035 if db == '0' else 0.02
         bline(f'eqt{db}_{i}', sx - 0.42, z, sx - 0.2, z, w=w)
         bline(f'eqt2{db}_{i}', sx + 0.2, z, sx + 0.42, z, w=w)
-btext('t_db', 'dB', 0.2, EQ_X0 - 0.62, EQ_Z1 + 0.6, align='RIGHT')
+btext('t_db', 'dB', 0.26, EQ_X0 - 0.62, EQ_Z1 + 0.6, align='RIGHT')
 # fader cap (sprite rendered separately)
 def fader_cap(name):
     cap = box(name, -0.30, 0.30, -0.55, 0, -0.22, 0.22, M_bake, bevel=0.07, seg=4)
@@ -732,6 +732,19 @@ if mode == 'back_layers':
     meta['eq_mid'] = 1 - project((bx(EQ_X0), PF, zc))[1]
     meta['res'] = [RES_X, RES_Y]; meta['pct'] = scene.render.resolution_percentage
     with open(OUT + '/meta_back.json', 'w') as f: json.dump(meta, f, indent=1)
+
+if mode == 'front_dial':
+    hide(['needle'])
+    ground.is_shadow_catcher = False
+    ground.data.materials[0] = simple('studiofloor', (0.75, 0.75, 0.74), 0.9)
+    ground.visible_camera = False
+    set_border(-15.2, 15.2, -1.4, 18.7)
+    render(OUT + '/radio.png')
+    set_border(-14.3, 14.3, 11.65, 14.75, y=YF + 0.2)
+    render(OUT + '/dial_with_glass.png')
+    hide(['glass'])
+    render(OUT + '/dial_no_glass.png')
+    hide(['glass'], False)
 
 if mode == 'proj':
     def P(x, y, z):
